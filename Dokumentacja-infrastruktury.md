@@ -16,7 +16,7 @@
 * `docker-compose up -d kafka1 kafka2 kafka3` - uruchomienie brokerów Kafki
 * `docker-compose up -d reverse-proxy` - uruchomienie Traefika
 * `docker-compose up -d influxdb` - uruchomienie bazy danych Influxdb
-* `docker-compose up -d influxdb_init` - uruchomienie procesu inicjalizującego Influxdb
+* `docker-compose up -d influxdb-init` - uruchomienie procesu inicjalizującego Influxdb
 
 ## Sposób podłączenia komponentów
 ![your-UML-diagram-name](http://www.plantuml.com/plantuml/png/NOzD3eCW48Ntd8AuzmgDzsXS33fKmm-6CadJfdSlTOXZPCDxRrw-WU5P81SANcqmENYWxZp4Jd-KhkU-a1dLLsRJ4YZ3CIuPqAvkPEV0EcZwdP93t30tlqRhwJMRPcrEiJHjAXpZ_D-pxzDzVpkXkSkfT0_5kU15NZZ2veSAuvBopTdf6qDjKl0_)
