@@ -12,7 +12,7 @@
 ### Uruchamianie infrastruktury:
 
 * `docker-compose up -d zoo1 zoo2 zoo3` - uruchomienie Zookeeperów
-* w oddzielnej konsoli `docker-compose logs -f` - uruchamia się w ten sposób proces pokazujący logi poszczególnych kontenerów
+* w oddzielnej konsoli `docker-compose logs -f` - uruchamia się w ten sposób proces wyświetlający logi wszystkich kontenerów
 * `docker-compose up -d kafka1 kafka2 kafka3` - uruchomienie brokerów Kafki
 * `docker-compose up -d reverse-proxy` - uruchomienie Traefika
 * `docker-compose up -d influxdb` - uruchomienie bazy danych Influxdb
