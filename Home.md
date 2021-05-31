@@ -1,3 +1,3 @@
 Welcome to the iot-system wiki!
 
-![your-UML-diagram-name](http://www.plantuml.com/plantuml/proxy?cache=no&src=https://raw.githubusercontent.com/jonashackt/plantuml-markdown/master/example-uml.iuml)
+![your-UML-diagram-name](http://www.plantuml.com/plantuml/png/POzD2iCW48NtdaAopmrAoJrA5cCoDi4VWrKeBRrxRHn6eMvyxytZ6vqU2MBApee35WDtb8C5FyYtaENSjgncyMcpPNCv0ezJ1DIxcQipe0sGVeLW40-Cv7UlRNwkYgoEmIVIgi3Hhxyzvpvv6SThnwQoF5CkiwfvuxFy0rLwoVYf3TAdzQvP_v6fDBEpNm00)
