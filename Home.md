@@ -1,23 +1,3 @@
 Welcome to the iot-system wiki!
 
-```plantuml
-    package "lan" {
-        [hub]
-    }
-    package "chmura" {
-        [traefik]
-        [kafka]
-        [zookeeper]
-        [influxdb]
-        [front]
-        [backend]
-    }
-    [hub] <--> [traefik]
-    [front] --> [backend]
-    [backend] --> [influxdb]
-    [influxdb] <--> [traefik]
-    [hub] --> [kafka]
-    [backend] --> [kafka]
-    [kafka] --> [zookeeper]
-
-```
+![your-UML-diagram-name](http://www.plantuml.com/plantuml/proxy?cache=no&src=https://raw.githubusercontent.com/jonashackt/plantuml-markdown/master/example-uml.iuml)
