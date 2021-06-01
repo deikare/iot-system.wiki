@@ -30,10 +30,59 @@ W tak zaprezentowanej architekturze użytkownik zarządza konfiguracją wszystki
 ## Sposób połączenia komponentów - schemat fizyczny
 ![your-UML-diagram-name](http://www.plantuml.com/plantuml/png/NOzD3eCW48Ntd8AuzmgDzsXS33fKmm-6CadJfdSlTOXZPCDxRrw-WU5P81SANcqmENYWxZp4Jd-KhkU-a1dLLsRJ4YZ3CIuPqAvkPEV0EcZwdP93t30tlqRhwJMRPcrEiJHjAXpZ_D-pxzDzVpkXkSkfT0_5kU15NZZ2veSAuvBopTdf6qDjKl0_)
 
+Hub traktujemy jako urządzenie lokalne, do którego podłączone są urządzenia. Cała reszta aplikacji zlokalizowana jest w chmurze - dlatego należy generować certyfikat dla każdego nowego huba, ale wystarczy podpisać jednorazowo certyfikatami składniki systemu zlokalizowane w chmurze.
 
-## Sposób uruchamiania infrastruktury:
+Fizyczna agregacja komponentów:
+* hub zawiera bufor sqlite-data-buffer
+* backend składa się z dwóch części logicznych - backend-device-configs oraz backend-data - na poprzednim diagramie przedstawione było logiczne połaczenie backendu, oprócz tego backend zawiera bazę sqlite-device-configs
 
-### Generowanie certyfikatów:
+Komponenty sqlite są zgrupowane w ten sposób, ponieważ baza sqlite jest bazą, która fizycznie jest zrealizowana jako zapis do plików - sqlite nie wymaga oddzielnego serwera w odróżnieniu od MySQL lub na przykład PostgreSQL. Wybrano taką bazę, ponieważ z założenia nie będzie ona przechowywać bardzo dużych wolumenów danych.
+
+## Funkcjonalności komponentów
+
+### Hub
+* łączenie z backendem w przypadku nowego hubu
+* konsumowanie z Kafki nowych konfiguracji urządzeń oraz sterowań czujnikami wysyłanych z aplikacji webowej
+* symulowanie czujników i urządzeń wykonawczych oraz wysyłanie takich danych do influxdb
+* w przypadku braku połączenia z influxdb buforowanie danych do wysłania w sqlite-data-buffer
+
+### Backend
+* autentykacja - tls
+* routing zapytań
+* walidacja danych używana przy:
+	* odczytach z influxa
+	* odczytach / zapisach do sqlite
+	* wysyłania uaktualnień konfiguracji i komunikatów sterujących urządzeniami wykonawczymi do Kafki
+
+### Frontend
+* wyświetlanie użytkownikowi danych z różnych hubów 
+* udostępnianie zarządzania urządzeniami
+* sterowanie urządzeniami wykonawczymi
+
+### Kafka
+* przyjmowanie kolejnych konfiguracji, sterowań urządzeniami wykonawczymi dla poszczególnych hubów
+* wystawianie ich do konsumpcji przez huba - konsumenta takich sterowań / konfiguracji
+* uwierzytelnianie podłączonych hubów
+
+### Influxdb
+* przechowywanie danych z urządzeń
+* wysyłanie ich do backendu
+* scalanie jednakowych danych po upływie określonego czasu - zmniejszanie objętości starych odczytów
+
+#### Traefik
+* serwer reverse-proxy uwierzytelniający połączenia hub - Influxdb
+* dodatkowa warstwa bezpieczeństwa ukrywająca bazę danych
+
+# Opis implementacji infrastruktury:
+
+## Składniki systemu
+* całość infrastruktury uruchamiana jest jako kontenery Dockera
+* wzajemna weryfikacja i szyfrowanie za pomocą mTLSa odbywa się przy komunikacji pomiędzy node'ami Zookeperów, brokerami Kafki, Zookeeper - Kafka, hub - Influxdb
+
+
+# Sposób uruchamiania infrastruktury:
+
+## Generowanie certyfikatów:
 
 * `./ca-generate-certs.sh` - skrypt generujący CA - certyfikat oraz klucz CA oraz dodaje cert CA do truststore'a montowanego we wszystkich składnikach Kafki
 * `./zoo-generate-certs.sh` - skrypt generujący certyfikat oraz klucz Zookeepera (procesów administrujących Kafką), a także tworzy keystore i truststore dla każdego node'a Zookeepera
@@ -42,7 +91,7 @@ W tak zaprezentowanej architekturze użytkownik zarządza konfiguracją wszystki
 * `./kafka-client-generate-certs.sh` - skrypt generujący certyfikaty oraz klucze klientów Kafki, a także tworzy keystore i truststore dla każdego klienta
 * `./traefik-generate-certs.sh` - skrypt generujący certyfikat oraz klucz Traefika - Traefik jest w tym przypadku reverse proxy gwarantujący mTLSa pomiędzy hubem, a Influxdb - sam Influxdb umożliwia tylko TLS uwierzytelniający serwer bazy danych klientom
 
-### Uruchamianie infrastruktury:
+## Uruchamianie infrastruktury:
 
 * `docker-compose up -d zoo1 zoo2 zoo3` - uruchomienie Zookeeperów
 * w oddzielnej konsoli `docker-compose logs -f` - uruchamia się w ten sposób proces wyświetlający logi wszystkich kontenerów
