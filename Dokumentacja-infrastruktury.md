@@ -33,6 +33,7 @@ W tak zaprezentowanej architekturze użytkownik zarządza konfiguracją wszystki
 Hub traktujemy jako urządzenie lokalne, do którego podłączone są urządzenia. Cała reszta aplikacji zlokalizowana jest w chmurze - dlatego należy generować certyfikat dla każdego nowego huba, ale wystarczy podpisać jednorazowo certyfikatami składniki systemu zlokalizowane w chmurze.
 
 Fizyczna agregacja komponentów:
+* msg_broker składa się z serwerów Kafki oraz Zookeeperów
 * hub zawiera bufor sqlite-data-buffer
 * backend składa się z dwóch części logicznych - backend-device-configs oraz backend-data - na poprzednim diagramie przedstawione było logiczne połaczenie backendu, oprócz tego backend zawiera bazę sqlite-device-configs
 
@@ -79,7 +80,6 @@ Komponenty sqlite są zgrupowane w ten sposób, ponieważ baza sqlite jest bazą
 * całość infrastruktury uruchamiana jest jako kontenery Dockera
 * wzajemna weryfikacja i szyfrowanie za pomocą mTLSa odbywa się przy komunikacji pomiędzy node'ami Zookeperów, brokerami Kafki, Zookeeper - Kafka, hub - Influxdb
 
-
 # Sposób uruchamiania infrastruktury:
 
 ## Generowanie certyfikatów:
@@ -89,7 +89,7 @@ Komponenty sqlite są zgrupowane w ten sposób, ponieważ baza sqlite jest bazą
 * `./zoo-generate-certs.sh` - skrypt generujący certyfikaty oraz klucze Zookeeperów (procesów administrujących Kafką), a także tworzy keystore i truststore dla każdego node'a Zookeepera
 * `./kafka-generate-certs.sh` - skrypt generujący certyfikaty oraz klucze brokerów Kafki, a także tworzy keystore i truststore dla każdego node'a Kafki
 * `./kafka-client-generate-certs.sh` - skrypt generujący certyfikaty oraz klucze klientów Kafki, a także tworzy keystore i truststore dla każdego klienta
-* `./traefik-generate-certs.sh` - skrypt generujący certyfikat oraz klucz Traefika - Traefik jest w tym przypadku reverse proxy gwarantujący mTLSa pomiędzy hubem, a Influxdb - sam Influxdb umożliwia tylko TLS uwierzytelniający serwer bazy danych klientom
+* `./traefik-generate-certs.sh` - skrypt generujący certyfikat oraz klucz Traefika
 
 ## Uruchamianie infrastruktury:
 
