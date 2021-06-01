@@ -73,7 +73,7 @@ Komponenty sqlite są zgrupowane w ten sposób, ponieważ baza sqlite jest bazą
 * wysyłanie ich do backendu
 * scalanie jednakowych danych po upływie określonego czasu - zmniejszanie objętości starych odczytów
 
-#### Traefik
+### Traefik
 * serwer reverse-proxy uwierzytelniający połączenia hub - Influxdb
 * dodatkowa warstwa bezpieczeństwa ukrywająca bazę danych
 
