@@ -3,7 +3,31 @@
 ## Data flow - podział logiczny
 ![your-UML-diagram-name](http://www.plantuml.com/plantuml/png/bL9DQ_Cm3BxxLuZUpNiFvQN_e_IWE7Bhnh4pVvInqVy-BwABovA6vH0iU3xqI3h4X27bmOeHLOzdWjqO_9LKWgZyI3lu552-uoMtf-ar_Nx0aLpq0GPqfHp8fGTX8hK5HgwJ7TsC8gcyq-OSJpEWHzrZLSStQn8juk_FnXqctBJ5L8iRfsr-xze5lmAKRTQQGcqs9uUz_B-EPaX1p1RGm40OSvYwWnlQJ55KcK4MF1CRuA0vO3BUmR_lEWLl8P0E52_YkNscrY6NxOeG3nAAoEXT9F5xF2ocGt7yamfJcBwsPsWUr9M0ujMLi3HFQtj6hwNsijeVt-nMb-8kZkeZNvtf3GlmkiIX6EJ1VW40)
 
-## Sposób podłączenia komponentów
+## Data flow - podział logiczny kompaktowy
+![your-UML-diagram-name](http://www.plantuml.com/plantuml/png/bP7DQiCm48JlUeebTzExAINlONnOowj4iNwCVa9foRjtyPP4eKr_T31UcFbsDDhdWgbKxzIAUi43mMvDyKIwGDPnfHsyA-0p7EiqRd_RvohE579Cu37mw2aKCSWP9fPHcBkPpbPJfsCmzf37cs11iw3CbtlmZ0L_nRAcWTbWN7sTfvPt2m_TIoE17ZnXhccZmnbTfQoQJD2nNemzIF2QiDWOu0buBYawI6GIvQEwNo_MDkJtwnWanG13rXWogQ_N4vX9lF5V5B68_T4xGFzfVNH1zTCh2bhQ-aD75pNejteATh4ZF5_RLNj6L-y-0000)
+
+W tak zaprezentowanej architekturze użytkownik zarządza konfiguracją wszystkich urządzeń oraz sterowaniem urządzeniami wykonawczymi z poziomu frontendu. Hub wysyła do bazy danych influxdb pomiary z czujników oraz komunikaty o stanie urządzeń wykonawczych po otrzymaniu sterowania. Dane te są następnie przesyłane do części backendu odpowiedzialnej za zarządzanie danymi z urządzeń (dane są wysyłane po zapytaniu przez backend-data, który z kolei wysyła te dane dalej frontendowi). Sqlite-data-buffor służy jako bufor utrzymujący dane z huba na wypadek zerwania połączenia hub - baza danych. Z drugiej strony, hub jest jednocześnie podłączony pod Kafkę jako konsument konfiguracji oraz sterowań urządzeniami wykonawczymi (Kafka służy tutaj jako broker danych). Backend-device-configs obsługuje także zapisywanie konfiguracji urządzeń podpiętych do hubów do bazy sqlite-device-configs.
+
+## Opis urządzeń podłączanych pod system
+
+### Konfiguracja oraz diagnostyka dowolnego urządzenia
+* zarządzanie listą dostępnych urządzeń oraz ustawienie ich funkcji - czujnik / urządzenie wykonawcze
+* stan urządzenia - urządzenie włączone / wyłączone
+* parametry diagnostyczne - ostatnio widziany w systemie (rozumiane jako moment ostatniej generacji danych do bazy influxdb)
+
+### Dodatkowa konfiguracja czujników
+* zarządzanie listą generowanych pomiarów dla każdego czujnika - dostępne są na rynku czujniki, które jednocześnie generują na przykład pomiar ciśnienia, temperatury, wilgotności
+* dla każdego z dostępnych pomiarów ustawienie częstości generacji danych - zakładamy, że hub połączony jest z czujnikami na zasadzie master -> slave - to hub wymusza generację danych w czujniku
+
+### Dodatkowa konfiguracja urządzeń wykonawczych
+* zarządzanie listą sterowań każdym urządzeniem wykonawczym - dla każdego urządzenia wykonawczego użytkownik definiuje możliwe sterowania oraz komunikaty zwracane po otrzymywaniu sterowania - na przykład w przypadku sterowania bramą lista może mieć postać:
+    * sterowanie: "open" - komunikaty zwrotne: "OK, gate opened", "ERROR, no response", "ERROR, gate was opened"
+    * sterowanie: "close" - komunikaty zwrotne: "OK, gate closed", "ERROR, no response", "ERROR, gate was closed"
+
+## Sposób połączenia komponentów - schemat ideowy
+![your-UML-diagram-name](http://www.plantuml.com/plantuml/png/SoWkIImgAStDuL80WeB4vEp4z5G5fPp4F2M5Qg0O14Hdb2R5WdcrgEgICt9BYn9HbEOMfySd5ULdfnR58WGpyz9oIYjIaf24qehoyqgG-4b0CrFpKc3MmArLqDMrGpC08O5g7S9Si2IgcN0UXaPKQGmB7O22m0020000)
+
+## Sposób połączenia komponentów - schemat fizyczny
 ![your-UML-diagram-name](http://www.plantuml.com/plantuml/png/NOzD3eCW48Ntd8AuzmgDzsXS33fKmm-6CadJfdSlTOXZPCDxRrw-WU5P81SANcqmENYWxZp4Jd-KhkU-a1dLLsRJ4YZ3CIuPqAvkPEV0EcZwdP93t30tlqRhwJMRPcrEiJHjAXpZ_D-pxzDzVpkXkSkfT0_5kU15NZZ2veSAuvBopTdf6qDjKl0_)
 
 
