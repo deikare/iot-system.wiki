@@ -105,4 +105,7 @@ Komponenty sqlite są zgrupowane w ten sposób, ponieważ baza sqlite jest bazą
 * `docker-compose up -d influxdb` - uruchomienie bazy danych Influxdb
 * `docker-compose up -d influxdb-init` - uruchomienie procesu inicjalizującego Influxdb
 
+## Testy
 
+* `curl -H Host:backend --cacert certs/ca/ca.crt --cert certs/curl/curl.crt --key certs/curl/curl.key  https://localhost/hubs`
+* `curl -H Host:influxdb --cacert certs/ca/ca.crt --cert certs/curl/curl.crt --key certs/curl/curl.key  https://localhost/hubs`
