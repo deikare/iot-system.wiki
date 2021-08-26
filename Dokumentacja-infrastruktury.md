@@ -109,3 +109,4 @@ Komponenty sqlite są zgrupowane w ten sposób, ponieważ baza sqlite jest bazą
 
 * `curl -H Host:backend --cacert certs/ca/ca.crt --cert certs/curl/curl.crt --key certs/curl/curl.key  https://localhost/hubs`
 * `curl -H Host:influxdb --cacert certs/ca/ca.crt --cert certs/curl/curl.crt --key certs/curl/curl.key  https://localhost/hubs`
+* `sudo ./mvnw spring-boot:build-image`
